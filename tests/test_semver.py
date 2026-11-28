@@ -1,4 +1,4 @@
-import importlib.util, os, itertools, pytest
+﻿import importlib.util, os, itertools, pytest
 
 path = os.environ.get("CANDIDATE", "reference/semver.py")
 spec = importlib.util.spec_from_file_location("cand", path)
@@ -33,7 +33,7 @@ def test_patch_participates():
     assert m.compare("1.2.4", "1.2.3") == 1
 
 INVALID = ["1.2", "01.2.3", "1.2.3-01", "1.2.3-", "1.2.3+", "v1.2.3", "1.2.3-a..b",
-           "1.2.3\n", "１.２.３", "1.2.3-a_b", "", "1.2.3.4", "-1.2.3"]
+           "1.2.3\n", "ï¼‘.ï¼’.ï¼“", "1.2.3-a_b", "", "1.2.3.4", "-1.2.3"]
 
 @pytest.mark.parametrize("bad", INVALID)
 def test_invalid_rejected(bad):
