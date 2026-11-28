@@ -1,12 +1,12 @@
-import re
 def parse(s):
-    m = re.match(r"(\d+)\.(\d+)\.(\d+)(?:-([\w.-]+))?(?:\+.*)?$", s)
-    if not m: raise ValueError(s)
-    return int(m[1]), int(m[2]), int(m[3]), (m[4].split(".") if m[4] else [])
+    parts = s.split(".")
+    if len(parts) != 3: raise ValueError(s)
+    core = []
+    for p in parts:
+        if not p.isdigit(): raise ValueError(s)
+        core.append(int(p))
+    return core[0], core[1], core[2], []
 def compare(a, b):
     pa, pb = parse(a), parse(b)
     if pa[:3] != pb[:3]: return -1 if pa[:3] < pb[:3] else 1
-    if pa[3] == pb[3]: return 0
-    if not pa[3]: return 1
-    if not pb[3]: return -1
-    return -1 if pa[3] < pb[3] else 1
+    return 0
