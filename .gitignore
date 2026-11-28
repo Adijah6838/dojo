@@ -5,3 +5,8 @@ target/
 # Go binaries
 *.exe
 *.test
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
