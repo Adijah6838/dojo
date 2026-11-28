@@ -39,3 +39,11 @@ INVALID = ["1.2", "01.2.3", "1.2.3-01", "1.2.3-", "1.2.3+", "v1.2.3", "1.2.3-a..
 def test_invalid_rejected(bad):
     with pytest.raises(ValueError):
         m.parse(bad)
+
+
+def test_unicode_digits():
+    with pytest.raises(ValueError):
+        m.parse('1１.2.3')
+    with pytest.raises(ValueError):
+        m.parse('1.2.3-1１')
+
