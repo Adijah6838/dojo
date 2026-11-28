@@ -40,4 +40,14 @@ def test_invariants_over_many_seeds():
             raise AssertionError(f"seed {seed}: {violates(evs)}; minimal events: {shrink(evs)}")
 
 def test_deterministic():
-    assert events(7) == events(7)
+    evs = events(7)
+    b1 = mod.Bucket(5.0, 1.0)
+    b2 = mod.Bucket(5.0, 1.0)
+    res1 = [b1.allow(t, c) for t, c in evs]
+    res2 = [b2.allow(t, c) for t, c in evs]
+    assert res1 == res2
+
+def test_boundary():
+    b = mod.Bucket(5.0, 1.0)
+    assert b.allow(0.0, 5.0) is True
+    assert b.allow(5.0, 5.0) is True
